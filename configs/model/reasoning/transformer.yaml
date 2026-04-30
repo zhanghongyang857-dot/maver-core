@@ -1,0 +1,7 @@
+_target_: src.models.reasoning.transformer_reasoner.TransformerReasoner
+hidden_dim: ${model.representation_dim}
+num_layers: 4
+num_heads: 6
+dropout: 0.1
+ffn_hidden_dim: 1536
+return_pooled: false

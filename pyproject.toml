@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maver-core"
+version = "0.1.0"
+description = "Core implementation and configuration for the MAVER model."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.8.0",
+  "torchvision==0.23.0",
+  "lightning==2.6.1",
+  "torchmetrics==1.9.0",
+  "hydra-core==1.3.2",
+  "hydra-colorlog==1.2.0",
+  "rootutils==1.0.7",
+  "rich==14.3.3",
+  "pillow==12.2.0",
+  "transformers==5.5.0",
+  "sentencepiece==0.2.1",
+  "protobuf==7.34.1",
+]
+
+[project.scripts]
+maver-train = "src.train:main"
+maver-eval = "src.eval:main"
+maver-predict = "src.predict:main"
+
+[tool.setuptools]
+packages = { find = {} }

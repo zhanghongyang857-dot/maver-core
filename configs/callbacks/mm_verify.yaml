@@ -1,0 +1,24 @@
+defaults:
+  - model_checkpoint
+  - early_stopping
+  - _self_
+
+training_status:
+  _target_: src.utils.training_status.TrainingStatusLogger
+  log_every_n_steps: 100
+  status_filename: "run_status.json"
+  include_cuda_memory: true
+  warn_on_nonfinite: true
+
+model_checkpoint:
+  dirpath: ${paths.output_dir}/checkpoints
+  filename: "epoch_{epoch:03d}"
+  monitor: "val/macro_f1"
+  mode: "max"
+  save_last: true
+  auto_insert_metric_name: false
+
+early_stopping:
+  monitor: "val/macro_f1"
+  patience: 5
+  mode: "max"

@@ -1,0 +1,11 @@
+text_backbone: true
+vision_backbone: true
+text_projector: false
+vision_projector: false
+claim_adapter: false
+evidence_adapter: false
+evidence_memory_refiner: false
+vision_memory_refiner: false
+reasoner: false
+pooling: false
+head: false

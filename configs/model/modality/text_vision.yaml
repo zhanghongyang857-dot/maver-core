@@ -1,0 +1,4 @@
+mode: text_vision
+use_text: true
+use_vision: true
+enable_vision: true

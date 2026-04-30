@@ -1,0 +1,20 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - data: mm_verify
+  - model: mm_verify
+  - callbacks: null
+  - logger: csv
+  - trainer: default
+  - paths: default
+  - extras: default
+  - hydra: default
+
+task_name: "predict"
+
+tags: ["maver", "predict", "${model.route.mode}", "${model.modality.mode}", "${model.fusion.mode}"]
+
+ckpt_path: ???
+ckpt_weights_only: false
+prediction_output: ${paths.output_dir}/mm_verify_predictions.jsonl

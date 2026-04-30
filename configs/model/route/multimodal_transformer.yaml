@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - override /model/modality@model.modality: text_vision
+  - override /model/text_encoder@model.text_encoder: dual
+  - override /model/vision_encoder@model.vision_encoder: single_image
+  - override /model/projector_mode@model.projector: mlp
+  - override /model/fusion_mode@model.fusion: transformer
+  - override /model/pooling_mode@model.pooling: attentive
+  - override /model/freeze_mode@model.freeze: freeze_backbones
+  - override /model/classifier_mode@model.classifier: classification
+  - override /model/loss_mode@model.loss: cross_entropy
+  - override /model/backbones/text@model.assembler.text_backbone: hf_pair
+  - override /model/backbones/vision@model.assembler.vision_backbone: hf_single_image
+  - override /model/projectors@model.assembler.text_projector: mlp
+  - override /model/projectors@model.assembler.vision_projector: mlp
+  - override /model/reasoning@model.assembler.reasoner: transformer
+  - override /model/pooling@model.assembler.pooling: attentive
+  - override /model/heads@model.assembler.head: classification
+  - override /model/freeze_policies@model.freeze_flags: freeze_backbones
+
+model:
+  route:
+    mode: multimodal_transformer

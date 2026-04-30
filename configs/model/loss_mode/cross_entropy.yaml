@@ -1,0 +1,3 @@
+mode: cross_entropy
+label_smoothing: 0.0
+class_weights: null

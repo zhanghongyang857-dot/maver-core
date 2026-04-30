@@ -1,0 +1,4 @@
+_target_: src.models.pooling.attentive_pooling.AttentivePooling
+input_dim: ${model.representation_dim}
+hidden_dim: ${model.representation_dim}
+dropout: 0.0

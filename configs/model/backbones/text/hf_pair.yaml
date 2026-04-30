@@ -1,0 +1,3 @@
+_target_: src.models.backbones.text.hf_text_backbone.HFTextBackbone
+pretrained_model_name_or_path: microsoft/deberta-v3-base
+pooling: masked_mean

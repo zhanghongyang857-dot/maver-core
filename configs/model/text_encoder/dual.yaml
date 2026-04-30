@@ -1,0 +1,3 @@
+mode: dual
+chunking_mode: disabled
+max_chunks: 4

@@ -1,0 +1,7 @@
+_target_: src.models.projectors.mlp_projector.MLPProjector
+output_dim: ${model.representation_dim}
+input_dim: null
+hidden_dim: ${model.representation_dim}
+use_layer_norm: true
+dropout: 0.0
+project_pooled: false

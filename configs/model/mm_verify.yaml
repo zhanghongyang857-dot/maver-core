@@ -1,0 +1,56 @@
+defaults:
+  - backbones/text@assembler.text_backbone: hf_pair
+  - backbones/vision@assembler.vision_backbone: hf_single_image
+  - projectors@assembler.text_projector: mlp
+  - projectors@assembler.vision_projector: mlp
+  - reasoning@assembler.reasoner: transformer
+  - pooling@assembler.pooling: attentive
+  - heads@assembler.head: classification
+  - freeze_policies@freeze_flags: freeze_backbones
+  - modality@modality: text_vision
+  - text_encoder@text_encoder: dual
+  - vision_encoder@vision_encoder: single_image
+  - projector_mode@projector: mlp
+  - fusion_mode@fusion: transformer
+  - pooling_mode@pooling: attentive
+  - freeze_mode@freeze: freeze_backbones
+  - classifier_mode@classifier: classification
+  - loss_mode@loss: cross_entropy
+  - route: multimodal_transformer
+  - _self_
+
+_target_: src.models.lit_module.MMVerifyLitModule
+
+representation_dim: 384
+compile: false
+num_classes: 3
+class_names: [support, refute, nei]
+
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 0.0003
+  weight_decay: 0.01
+
+scheduler: null
+
+assembler:
+  _target_: src.models.assemblers.mm_verify_assembler.MMVerifyAssembler
+  claim_adapter:
+    _target_: src.models.projectors.identity_projector.IdentityProjector
+  evidence_adapter:
+    _target_: src.models.projectors.identity_projector.IdentityProjector
+  evidence_memory_refiner:
+    _target_: src.models.projectors.self_attention_memory_refiner.SelfAttentionMemoryRefiner
+    hidden_dim: ${model.representation_dim}
+    num_heads: 6
+    dropout: 0.1
+    ffn_hidden_dim: 1536
+    return_pooled: false
+  vision_memory_refiner:
+    _target_: src.models.projectors.self_attention_memory_refiner.SelfAttentionMemoryRefiner
+    hidden_dim: ${model.representation_dim}
+    num_heads: 6
+    dropout: 0.1
+    ffn_hidden_dim: 1536
+    return_pooled: false
